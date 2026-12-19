@@ -5,6 +5,9 @@ const LOGGER = require('./logger.js');
 
 const Trie = require('./trie.js');
 
+// movies with fewer IMDb votes than this are considered obscure, and left out of autocomplete suggestions
+const OBSCURE_VOTES_THRESHOLD = 100;
+
 class Movie {
   constructor(title, numVotes=0, year=null) {
     this.title = title;
@@ -75,6 +78,9 @@ class MovieTrie extends Trie {
         let movieTitle = data[0];
         const movieYear = data[1] !== 'null' ? data[1] : null;
         const movieNumVotes = isFinite(parseInt(data[2])) ? parseInt(data[2]) : 0;
+        if (movieNumVotes < OBSCURE_VOTES_THRESHOLD) {
+          return;
+        }
         const movie = new Movie(movieTitle, movieNumVotes, movieYear);
         movieTitle = movieTitle.replace(/[^a-zA-Z0-9 ]/g, '');
 
