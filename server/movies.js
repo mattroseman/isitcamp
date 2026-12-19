@@ -128,7 +128,7 @@ class MovieTrie extends Trie {
     // append a movies release year to any movies that show up as duplicates
     const movieTitles = topMovies.map((movie) => {
       if (duplicateMovieTitles.has(movie.title) && isFinite(parseInt(movie.year))) {
-        movie.title += ` (${movie.year})`;
+        return `${movie.title} (${movie.year})`;
       }
 
       return movie.title;
