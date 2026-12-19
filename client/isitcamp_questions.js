@@ -124,7 +124,7 @@ export const QUESTIONS = {
     }
   },
   '26': { 
-    'question': 'Does the film fail being serious because it was too much? Did it overstep?',
+    'question': 'Does the film fail at being serious because it\'s too much? Does it overstep?',
     'options': { 
       'yes': { 
         'next_question': '7',
@@ -191,7 +191,7 @@ export const QUESTIONS = {
     }
   },
   '9b': { 
-    'question': 'Are there overexaggerated sexual characters?',
+    'question': 'Are there over-exaggerated sexual characters?',
     'options': { 
       'yes': { 
         'next_question': '10',
@@ -208,7 +208,7 @@ export const QUESTIONS = {
     }
   },
   '10': { 
-    'question': 'Are there 4th wall breaks or winks to the audience letting you in on the joke?',
+    'question': 'Are there fourth-wall breaks or winks to the audience letting you in on the joke?',
     'options': { 
       'yes': { 
         'next_question': '11',
@@ -241,9 +241,9 @@ export const QUESTIONS = {
       }
     }
   },
-  '16': { 
-    'question': 'Does there seem to be deeper meaning in the movie through metaphors?',// For example, A sleigh thrown into a furnace representing the lost innocence of childhood.',
-    'options': { 
+  '16': {
+    // For example, A sleigh thrown into a furnace representing the lost innocence of childhood.',
+    'question': 'Does the movie seem to have deeper meanings through metaphors?',    'options': { 
       'yes': { 
         'next_question': '24',
         'points': 0
@@ -258,7 +258,7 @@ export const QUESTIONS = {
       }
     }
   },
-  // skipping 17 for now, since it seems like a vague question
+  // skipping 17 for now, since it seems too vague
   /*
   '17': { 
     'question': 'Does it seem like there\'s a double meaning of things in the film, not like metaphor, but like an inside joke?',
@@ -274,9 +274,9 @@ export const QUESTIONS = {
     }
   },
   */
-  '24': { 
-    'question': 'Is this an ambitious film for the director?',// Have they attempted something outlandish and fantastical in making this film?',
-    'options': { 
+  '24': {
+    // Have they attempted something outlandish and fantastical in making this film?'
+    'question': 'Is this an ambitious film for the director?', 'options': {
       'yes': { 
         'next_question': '27',
         'points': 2

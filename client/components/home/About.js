@@ -22,15 +22,15 @@ export default function About() {
         <p>
           Camp is defined as &quot;something so outrageously artificial, affected, inappropriate, or out-of-date as to be considered amusing&quot;.
           The term originated in the early 20th century in regards to exaggerated or theatrical behavior.
-          Later, in the early 70&apos;s, camp became popular in it&apos;s own right. Around that time American writer Susan Sontage also wrote her first published essay, &quot;Notes on Camp&quot;.
+          Later, in the 1960s, camp became popular in its own right, exemplified by American writer Susan Sontag&apos;s 1964 essay, &quot;Notes on Camp&quot;.
         </p>
         <p>
-          Sontag was a famous essayist who covered topics ranging from film, literature, policitcs, and philosophy.
+          Sontag was a famous essayist who covered topics ranging from film, literature, politics, and philosophy.
           She structured &quot;Notes on Camp&quot; in a series of numbered snippets of her thoughts on what made something camp, what the appeal of camp was, and what the future of camp might be.
         </p>
 
         <p>
-          This site takes all of descriptions Sontag makes about what makes something camp, phrases them as simple yes or no questions, and calculates a score based off those answers. After going through and answering the questions, you can finally find out how campy the movies you love are, according to Susan Sontag at least.
+          This site takes all of the descriptions Sontag makes about what makes something camp, phrases them as simple yes or no questions, and calculates a score based off those answers. After going through and answering the questions, you can finally find out how campy the movies you love are, according to Susan Sontag at least.
         </p>
       </div>
     </div>
