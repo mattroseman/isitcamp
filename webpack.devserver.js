@@ -1,6 +1,5 @@
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const path = require('path');
-const webpack = require('webpack');
 
 module.exports = {
   entry: path.join(__dirname, 'client/index-hot-reload.js'),
@@ -9,7 +8,6 @@ module.exports = {
   resolve: { extensions: ['*', '.js', '.jsx'] },
 
   plugins: [
-    new webpack.HotModuleReplacementPlugin(),
     new HtmlWebpackPlugin({
       template: path.join(__dirname, 'public/index.html')
     })
@@ -48,8 +46,15 @@ module.exports = {
     contentBase: path.join(__dirname, 'public/'),
     port: 3000,
     publicPath: 'http://localhost:3000/',
-    hotOnly: true,
-    disableHostCheck: true
+    hot: false,
+    inline: false,
+    liveReload: false,
+    disableHostCheck: true,
+    // the repo lives on the Windows filesystem, so file change events don't reach the container; poll instead
+    watchOptions: {
+      poll: 1000,
+      ignored: /node_modules/
+    }
   },
 
   devtool: 'source-map',
