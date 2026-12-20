@@ -262,7 +262,6 @@ class App extends Component {
     });
   }
 
-  // TODO replace with react router
   handleShowAbout() {
     this.setState({
       page: PAGES.about

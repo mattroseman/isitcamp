@@ -25,9 +25,10 @@
     font-size: 2rem;
   }
 
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  // long titles wrap onto more lines instead of being cut off, balanced so the lines are about even (no lone word on the last line)
+  line-height: 1.2;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
 
   @media only screen and (max-width: 575px) {
     min-width: 100%;

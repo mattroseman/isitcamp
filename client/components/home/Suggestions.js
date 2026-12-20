@@ -5,7 +5,7 @@ import './Suggestions.scss';
 export default function Suggestions(props) {
   const suggestionMenuRef = useRef(null);
 
-  // whenever the suggestion menu is shown, make sure it's lined up underneath the movieTitleField
+  // whenever the suggestion menu is shown, make sure it's lined up underneath the movieTitleField, at the same width
   useEffect(() => {
     const styleTop = `${props.movieTitleFieldRef.current.getBoundingClientRect().height}px`;
     const styleLeft = '0px';

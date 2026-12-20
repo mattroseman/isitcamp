@@ -8,6 +8,14 @@ const Trie = require('./trie.js');
 // movies with fewer IMDb votes than this are considered obscure, and left out of autocomplete suggestions
 const OBSCURE_VOTES_THRESHOLD = 100;
 
+/*
+ * normalizeTitle puts titles and typed prefixes in the same form for the trie: lowercase letters and digits only, with spaces, dashes and
+ * other punctuation dropped, so 'spider-man', 'spider man' and 'spiderman' all match 'Spider-Man'
+ */
+function normalizeTitle(title) {
+  return title.toLowerCase().replace(/[^a-z0-9]/g, '');
+}
+
 class Movie {
   constructor(title, numVotes=0, year=null) {
     this.title = title;
@@ -82,13 +90,12 @@ class MovieTrie extends Trie {
           return;
         }
         const movie = new Movie(movieTitle, movieNumVotes, movieYear);
-        movieTitle = movieTitle.replace(/[^a-zA-Z0-9 ]/g, '');
+        this.addWord(normalizeTitle(movieTitle), movie);
 
-        this.addWord(movieTitle, movie);
-
-        // if the movie has the prefix 'the ', also add the substring without the 'the ' prefix
+        // if the movie has the prefix 'the ', also add the title without it; checked before normalizing, which removes the space
+        // that tells 'The Matrix' apart from 'Theory of Everything'
         if (movieTitle.substr(0, 4).toLowerCase() === 'the ' ) {
-          this.addWord(movieTitle.substr(4), movie);
+          this.addWord(normalizeTitle(movieTitle.substr(4)), movie);
         }
 
         moviesAdded += 1;
@@ -106,7 +113,7 @@ class MovieTrie extends Trie {
    * getMovieTitlesFromPrefix returns a promise that resolves with a list of movie titles that begin with the given prefix
    */
   async getMovieTitlesFromPrefix(prefix, cancelToken={}) {
-    prefix = prefix.toLowerCase().replace(/[^a-zA-Z0-9 ]/g, '');
+    prefix = normalizeTitle(prefix);
 
     // get movies that start with the given prefix
     const movies = await this.getWords(prefix, cancelToken, this.isExpensiveMoviePrefix(prefix));
@@ -147,8 +154,8 @@ class MovieTrie extends Trie {
    * calculates if the given prefix will be an expensive prefix to look up in the prefix tree
    */
   isExpensiveMoviePrefix(prefix) {
-    // If it's short or is the beginning of the string 'the ' it's considered expensive
-    return prefix.length < 3 || prefix === 'the '.substr(0, prefix.length)
+    // If it's short or is the beginning of 'the' it's considered expensive (prefixes are normalized, so 'the ' arrives as 'the')
+    return prefix.length < 3 || prefix === 'the'.substr(0, prefix.length)
   }
 
   /*

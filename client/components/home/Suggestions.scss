@@ -37,11 +37,15 @@
   padding-bottom: 1rem;
 }
 
+// long titles wrap onto more lines, with tighter line spacing than the gap between suggestions so each still reads as one item
 .suggestion {
-  white-space: nowrap;
+  line-height: 1.2;
+  text-wrap: balance; // lines about even, no lone word on the last line
+  overflow-wrap: anywhere;
 
-  padding-top: 5px;
-  padding-bottom: 5px;
+  // more padding than before makes up for the tighter line-height, so one-line suggestions stay about the same height
+  padding-top: 9px;
+  padding-bottom: 9px;
   padding-left: 1rem;
   padding-right: 1rem;
 
