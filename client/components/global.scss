@@ -1,5 +1,5 @@
-@import './variables.scss';
-@import './mixins.scss';
+@use './variables' as *;
+@use './mixins' as *;
 
 html {
   font-family: 'Poppins', sans-serif;

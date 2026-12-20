@@ -23,7 +23,11 @@ const commonConfig = {
       },
       {
         test: /\.s[ac]ss$/,
-        use: [MiniCssExtractPlugin.loader, 'css-loader', 'sass-loader'],
+        // sass-loader 10 (the last for webpack 4) only calls Sass's legacy JS API; silence that warning until webpack 5
+        use: [MiniCssExtractPlugin.loader, 'css-loader', {
+          loader: 'sass-loader',
+          options: { sassOptions: { silenceDeprecations: ['legacy-js-api'] } }
+        }],
       },
       {
         test: /\.(png|jpg|svg|gif)$/,

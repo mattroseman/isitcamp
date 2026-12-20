@@ -25,7 +25,11 @@ module.exports = {
       },
       {
         test: /\.s[ac]ss$/,
-        use: ['style-loader', 'css-loader', 'sass-loader'],
+        // sass-loader 10 (the last for webpack 4) only calls Sass's legacy JS API; silence that warning until webpack 5
+        use: ['style-loader', 'css-loader', {
+          loader: 'sass-loader',
+          options: { sassOptions: { silenceDeprecations: ['legacy-js-api'] } }
+        }],
       },
       {
         test: /\.(png|jpg|svg|gif)$/,

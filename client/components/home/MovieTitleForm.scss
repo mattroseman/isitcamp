@@ -1,5 +1,6 @@
-@import '../variables.scss';
-@import '../mixins.scss';
+@use 'sass:color';
+@use '../variables' as *;
+@use '../mixins' as *;
 
 #movie-title-form {
   display: flex;
@@ -89,7 +90,7 @@
 #movie-title-input-clear {
   display: none;
 
-  color: adjust-color($black, $lightness: 40%);
+  color: color.adjust($black, $lightness: 40%);
 
   border-bottom-left-radius: 0rem;
   border-top-left-radius: 0rem;

@@ -1,5 +1,5 @@
-@import '../variables.scss';
-@import '../mixins.scss';
+@use '../variables' as *;
+@use '../mixins' as *;
 
 .progress-bar {
   position: relative;

@@ -1,4 +1,5 @@
-@import '../variables.scss';
+@use 'sass:color';
+@use '../variables' as *;
 
 #start-survey-button {
   width: 10rem;
@@ -13,7 +14,7 @@
   }
 
   &:disabled {
-    background-color: adjust-color($white, $lightness: -20%);
-    color: adjust-color($black, $lightness: 20%);
+    background-color: color.adjust($white, $lightness: -20%);
+    color: color.adjust($black, $lightness: 20%);
   }
 }
