@@ -38,7 +38,7 @@ export function getMaxPossiblePoints(startingQuestion=FIRST_QUESTION) {
 export const QUESTIONS = { 
   'version': 2,
   '1': { 
-    'question': 'Does this movie have a style?',
+    'question': 'Is this movie heavily stylized?',
     'options': { 
       'yes': { 
         'next_question': '2',
@@ -208,19 +208,19 @@ export const QUESTIONS = {
     }
   },
   '10': { 
-    'question': 'Are there fourth-wall breaks or winks to the audience letting you in on the joke?',
+    'question': 'Do the characters and scenes feel life-like, so that you forget it\'s a performance?',
     'options': { 
-      'yes': { 
+      'yes': {
         'next_question': '11',
-        'points': 1
+        'points': 0
       },
       'idk': {
         'next_question': '11',
         'points': 0
       },
-      'no': { 
+      'no': {
         'next_question': '11',
-        'points': 0
+        'points': 1
       }
     }
   },
