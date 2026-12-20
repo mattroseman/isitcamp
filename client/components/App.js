@@ -6,7 +6,8 @@ import loadable from '@loadable/component';
 const Decision = loadable(() => import('./decisions/Decision.js'));
 const Results = loadable(() => import('./results/Result.js'));
 const Home = loadable(() => import('./home/Home.js'));
-import { QUESTIONS, FIRST_QUESTION, MAX_POSSIBLE_POINTS, getMaxPossiblePoints } from '../isitcamp_questions';
+const About = loadable(() => import('./about/About.js'));
+import { QUESTIONS, FIRST_QUESTION, MAX_POSSIBLE_POINTS, getMaxPossiblePoints } from '../questions';
 import RestartConfirmModal from './RestartConfirmModal';
 
 import './App.scss';
@@ -17,7 +18,8 @@ ReactGA.initialize('UA-160019242-3');
 const PAGES = Object.freeze({
   'home': 1,
   'survey': 2,
-  'results': 3
+  'results': 3,
+  'about': 4
 });
 
 let controller;
@@ -61,6 +63,8 @@ class App extends Component {
     this.handleRestartSurvey = this.handleRestartSurvey.bind(this);
     this.handleShowRestartConfirmModal = this.handleShowRestartConfirmModal.bind(this);
     this.handleCloseRestartConfirmModal = this.handleCloseRestartConfirmModal.bind(this);
+    this.handleShowAbout = this.handleShowAbout.bind(this);
+    this.handleCloseAbout = this.handleCloseAbout.bind(this);
   }
 
   componentDidMount() {
@@ -258,6 +262,33 @@ class App extends Component {
     });
   }
 
+  // TODO replace with react router
+  handleShowAbout() {
+    this.setState({
+      page: PAGES.about
+    });
+
+    history.pushState({
+      page: PAGES.about
+    }, '', '/');
+
+    window.scrollTo(0, 0);
+
+    ReactGA.pageview('/about');
+  }
+
+  handleCloseAbout() {
+    this.setState({
+      page: PAGES.home
+    });
+
+    history.pushState({
+      page: PAGES.home
+    }, '', '/');
+
+    ReactGA.pageview('/');
+  }
+
   handleOptionClick(option) {
     ReactGA.event({
       category: 'User Action',
@@ -313,7 +344,14 @@ class App extends Component {
           onContinueSurvey={this.handleContinueSurvey}
           onRestartSurvey={this.handleShowRestartConfirmModal}
           setBackgroundBlur={this.setBackgroundBlur}
+          onShowAbout={this.handleShowAbout}
         />
+      );
+    }
+
+    if (this.state.page === PAGES.about) {
+      page = (
+        <About onBack={this.handleCloseAbout} />
       );
     }
 

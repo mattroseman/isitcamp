@@ -1,0 +1,64 @@
+@use '../variables' as *;
+
+#about-intro-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  background: $white;
+
+  box-shadow: -4px 4px 4px $shadow;
+
+  border-radius: $border-radius;
+
+  box-sizing: border-box;
+
+  width: 40rem;
+
+  margin-top: 7rem;
+  margin-bottom: 7rem;
+  padding: 1rem;
+
+  @media only screen and (max-width: 575px) {
+    width: 100%;
+
+    margin-top: 4rem;
+    margin-bottom: 4rem;
+  }
+}
+
+#about-intro-title {
+  margin-top: 0;
+  margin-bottom: .75rem;
+
+  font-size: 1.6rem;
+  font-weight: 900;
+  text-align: left;
+
+  @media only screen and (max-width: 575px) {
+    font-size: 1.35rem;
+  }
+}
+
+#about-intro-text {
+  margin: 0;
+
+  font-size: 1.1rem;
+}
+
+// inside the card, under the intro, on the left; same height as the start survey button
+// fixed width, the size "more" gave it at the browser's default button font, so changing the text size doesn't resize the button
+#about-intro-button {
+  align-self: start;
+
+  width: 3.9rem;
+  min-height: 2.25rem;
+  max-height: 2.25rem;
+
+  margin-top: 1rem;
+  padding-left: 0;
+  padding-right: 0;
+
+  font-size: 1.1rem; // same as #about-intro-text
+  white-space: nowrap;
+}

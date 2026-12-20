@@ -1,0 +1,242 @@
+@use '../variables' as *;
+
+#about {
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  align-items: center;
+
+  box-sizing: border-box;
+
+  width: 100%;
+
+  padding-left: .5rem;
+  padding-right: .5rem;
+
+  @media only screen and (max-width: 575px) {
+    align-items: stretch;
+  }
+}
+
+// fixed to the top-left of the window, so it stays put while scrolling
+#about-back-button {
+  position: fixed;
+  z-index: 10;
+  top: 1rem;
+  left: 1rem;
+
+  padding: .5rem 1rem;
+
+  font-size: 1rem;
+
+  @media only screen and (max-width: 575px) {
+    top: .5rem;
+    left: .5rem;
+  }
+}
+
+// title card, matching the home page's "Is It Camp?" card (#site-title)
+#about-title {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+
+  background: $white;
+  border-radius: $border-radius;
+  box-shadow: -4px 4px 4px $shadow;
+
+  box-sizing: border-box;
+  width: 40rem;
+  min-height: 10rem;
+  max-height: 10rem;
+
+  margin-top: 7rem;
+  margin-bottom: 2rem;
+
+  font-size: 4rem;
+  font-weight: 900;
+
+  @media only screen and (max-width: 575px) {
+    width: 100%;
+    min-height: 7rem;
+    max-height: 7rem;
+
+    margin-top: 4rem;
+    margin-bottom: 1.5rem;
+
+    font-size: 2.8rem;
+  }
+}
+
+// floating content cards, with the background showing between them
+.about-card {
+  display: flex;
+  flex-direction: column;
+
+  background: $white;
+  box-shadow: -4px 4px 4px $shadow;
+  border-radius: $border-radius;
+
+  box-sizing: border-box;
+  width: 40rem;
+
+  margin-bottom: 2rem;
+  padding: 1rem;
+
+  &:last-child {
+    margin-bottom: 7rem;
+  }
+
+  @media only screen and (max-width: 575px) {
+    width: 100%;
+
+    margin-bottom: 1.5rem;
+
+    &:last-child {
+      margin-bottom: 4rem;
+    }
+  }
+}
+
+// portrait at the top of a quote card
+.portrait-photo {
+  align-self: center;
+
+  margin: .5rem 0 1rem 0;
+
+  img {
+    display: block;
+
+    width: 14rem;
+    max-width: 100%;
+
+    border-radius: $border-radius;
+  }
+
+  figcaption {
+    width: 14rem;
+    max-width: 100%;
+
+    margin-top: .5rem;
+
+    font-size: .75rem;
+    text-align: center;
+  }
+}
+
+// quote with flamingo pink marks and the attribution at the bottom right
+.quote-container {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+
+  padding-top: .5rem;
+  padding-bottom: .5rem;
+
+  font-size: 1.1rem;
+}
+
+.quote-mark {
+  height: 14px;
+
+  color: $flamingo-pink;
+}
+
+.quote-mark--closing {
+  margin-left: auto;
+}
+
+.quote-text {
+  margin-top: .5rem;
+  margin-bottom: .5rem;
+
+  text-align: center;
+}
+
+// marks the paragraphs cut from the middle of a quote; line-height 1 keeps the gaps above and below even
+.quote-ellipsis {
+  align-self: center;
+
+  margin: 0;
+
+  color: $flamingo-pink;
+  font-weight: 900;
+  line-height: 1;
+}
+
+// source on the left, attribution on the right, on one line
+.quote-footer {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: baseline;
+
+  width: 100%;
+}
+
+.quote-source {
+  margin: 0;
+}
+
+.quote-attribution {
+  margin: 0;
+  margin-left: auto;
+}
+
+#about-definition-title {
+  margin-top: 0;
+  margin-bottom: .5rem;
+}
+
+#about-definition {
+  margin: 0;
+
+  font-size: 1.1rem;
+}
+
+#about-questions-title {
+  margin-top: 0;
+  margin-bottom: .5rem;
+}
+
+.about-note {
+  margin-bottom: 1.25rem;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.about-note-title {
+  margin-top: 0;
+  margin-bottom: .5rem;
+}
+
+.about-question {
+  margin-bottom: .75rem;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+// plain text at the quote's size: no bold, italics or side bar
+.about-question-text {
+  margin: 0;
+
+  font-size: 1.1rem; // same as .about-quote
+}
+
+.about-quote {
+  margin: 0 0 .5rem 0;
+
+  font-size: 1.1rem;
+  font-style: italic;
+}
+
+.about-note-quote {
+  padding-left: .75rem;
+
+  border-left: 3px solid $flamingo-pink;
+}

@@ -2,7 +2,7 @@ import React from 'react';
 
 import RestartSurveyButton from '../RestartSurveyButton.js';
 import MovieTitleForm from './MovieTitleForm.js';
-import About from './About.js';
+import AboutIntro from './AboutIntro.js';
 
 import './Home.scss';
 
@@ -27,7 +27,7 @@ export default function Home(props) {
         setBackgroundBlur={props.setBackgroundBlur}
       />
 
-      <About />
+      <AboutIntro onShowAbout={props.onShowAbout} />
     </div>
   );
 }
