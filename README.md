@@ -20,10 +20,12 @@ docker compose up --build
   - [ ] Save the built trie to a file and load it on startup instead of rebuilding it from the CSV (e.g. `v8.serialize`; class methods need re-attaching after load)
 - [ ] Include shorts in autocomplete (e.g. Meshes of the Afternoon; IMDb `titleType` is `short`, about 19k have 100+ votes)
 - [ ] Store a history of previous scores locally
+- [ ] Show the type of camp on the results page, not just the score: tag results as naive, deliberate or pure camp
+  - [ ] Use the existing `quantifier: 'naive'` tags on Q23 and Q26, and add a `deliberate` tag (e.g. Q5 "no")
+  - [ ] Decide what earns "pure camp": Sontag uses naive and pure for the same thing (notes 18 and 23), so it needs its own rule, e.g. naive plus a high score
 
 ### Possible suggestions
 
 - Score against each path's own maximum: divide by the points reachable on the path actually taken, not the global max of 25. Today a recent film caps at 92% (skips 30b/31) and a serious film that fails (Sontag's naive camp) caps at 96%.
 - Don't count "idk" as "no": drop idk questions from both the points and the max, since it's missing data, not evidence against camp.
 - Log-odds scoring: each answer nudges the odds up or down ("no" can count against camp), then convert to a percentage with a sigmoid. Spreads results more naturally; weights could be tuned against known camp / not-camp films (e.g. the ones Sontag lists).
-- Show the type of camp, not just a score: use the unused `quantifier: 'naive'` tags to label results naive vs. deliberate camp.

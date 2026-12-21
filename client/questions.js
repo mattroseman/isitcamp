@@ -76,7 +76,7 @@ export const QUESTIONS = {
     'options': { 
       'yes': { 
         'next_question': '23',
-        'points': 0
+        'points': 1
       },
       'idk': {
         'next_question': '7',
@@ -84,7 +84,7 @@ export const QUESTIONS = {
       },
       'no': { 
         'next_question': '6',
-        'points': 1
+        'points': 0
       }
     }
   },
@@ -426,7 +426,7 @@ export const QUESTIONS = {
     'options': { 
       'yes': { 
         'next_question': '48',
-        'points': 1
+        'points': 0
       },
       'idk': {
         'next_question': '48',
@@ -434,7 +434,7 @@ export const QUESTIONS = {
       },
       'no': { 
         'next_question': '48',
-        'points': 0
+        'points': 1
       }
     }
   },
