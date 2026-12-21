@@ -1,13 +1,15 @@
-FROM node:13.7.0
-
+FROM node:22-slim
 WORKDIR /usr/src/app
-
-COPY package.json .
-
-RUN npm install
-
+COPY package.json package-lock.json ./
+RUN npm ci
 COPY . .
 
-RUN npm run build
+# development by default; the deploy passes --build-arg NODE_ENV=production
+ARG NODE_ENV=development
+ENV NODE_ENV=$NODE_ENV
 
-CMD ["npm", "start"]
+# webpack 4 needs this on current Node versions
+ENV NODE_OPTIONS=--openssl-legacy-provider
+
+RUN npm run build
+CMD ["node", "server/dist/server.js"]

@@ -1,0 +1,7 @@
+{
+  "hosting": {
+    "rewrites": [
+      { "source": "**", "run": { "serviceId": "isitcamp", "region": "us-east1" } }
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+name: Deploy
+
+on:
+  push:
+    branches: [master]
+
+concurrency: deploy
+
+env:
+  PROJECT_ID: isitcamp
+  PROJECT_NUMBER: "531432917591"
+  REGION: us-east1
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: google-github-actions/auth@v3
+        with:
+          project_id: ${{ env.PROJECT_ID }}
+          workload_identity_provider: projects/${{ env.PROJECT_NUMBER }}/locations/global/workloadIdentityPools/github/providers/isitcamp
+          service_account: isitcamp-deploy@${{ env.PROJECT_ID }}.iam.gserviceaccount.com
+
+      - uses: google-github-actions/setup-gcloud@v3
+
+      - name: Download the movie list
+        run: gcloud storage cp gs://isitcamp-data/movies-2026.csv server/data/movies.csv
+
+      - name: Build and push the image
+        run: |
+          IMAGE="$REGION-docker.pkg.dev/$PROJECT_ID/isitcamp/web:$GITHUB_SHA"
+          gcloud auth configure-docker "$REGION-docker.pkg.dev" --quiet
+          docker build --build-arg NODE_ENV=production -t "$IMAGE" .
+          docker push "$IMAGE"
+
+      - uses: google-github-actions/deploy-cloudrun@v3
+        with:
+          service: isitcamp
+          region: ${{ env.REGION }}
+          image: ${{ env.REGION }}-docker.pkg.dev/${{ env.PROJECT_ID }}/isitcamp/web:${{ github.sha }}
+          flags: --memory=512Mi --cpu=1 --max-instances=2 --service-account=isitcamp-run@${{ env.PROJECT_ID }}.iam.gserviceaccount.com
