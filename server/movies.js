@@ -58,7 +58,7 @@ class MovieTrie extends Trie {
     const beforeUsed = process.memoryUsage().heapUsed / 1024 / 1024;
     LOGGER.debug(`The script uses approximately ${Math.round(beforeUsed * 100) / 100} MB`);
 
-    this.generateMovieTrie().then(() => {
+    this.ready = this.generateMovieTrie().then(() => {
       // log memory usage after trie is generated
       const used = process.memoryUsage().heapUsed / 1024 / 1024;
       LOGGER.debug(`The script uses approximately ${Math.round(used * 100) / 100} MB`);
