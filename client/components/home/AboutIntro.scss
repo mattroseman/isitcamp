@@ -41,23 +41,29 @@
 }
 
 #about-intro-text {
-  margin: 0;
-
   font-size: 1.1rem;
+  line-height: 1.5;
+
+  p {
+    margin-top: 0;
+    margin-bottom: .75rem;
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+  }
 }
 
 // inside the card, under the intro, on the left; same height as the start survey button
-// fixed width, the size "more" gave it at the browser's default button font, so changing the text size doesn't resize the button
 #about-intro-button {
   align-self: start;
 
-  width: 3.9rem;
   min-height: 2.25rem;
   max-height: 2.25rem;
 
-  margin-top: 1rem;
-  padding-left: 0;
-  padding-right: 0;
+  margin-top: 1.25rem;
+  padding-left: .75rem;
+  padding-right: .75rem;
 
   font-size: 1.1rem; // same as #about-intro-text
   white-space: nowrap;

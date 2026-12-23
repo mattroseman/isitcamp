@@ -8,17 +8,19 @@ export default function AboutIntro(props) {
   return (
     <React.Fragment>
       <div id="about-intro-container">
-        <h2 id="about-intro-title">What is this site?</h2>
-        <p id="about-intro-text">
-          Answer some questions, and rank a movie on how campy it is.<br />
-          <br />
-          Susan Sontag wrote an essay in 1964 called "<a href={ESSAY_URL} target="_blank" rel="noopener noreferrer"><i>Notes on Camp</i></a>."
-          In it, she enumerates all these qualities that make art campy; this site then rephrases
-          her 'notes' as 20 questions about a movie, then calculates a campiness score.
-        </p>
+        <h2 id="about-intro-title">How it works</h2>
+        <div id="about-intro-text">
+          <p>Pick a movie, answer 20 questions, and find out how camp it is.</p>
+          <p>
+            The questions come from Susan Sontag's 1964 essay{' '}
+            <a href={ESSAY_URL} target="_blank" rel="noopener noreferrer"><i>Notes on Camp</i></a>.
+            The essay contains 58 notes on what makes something camp. Each question is built from
+            one of her notes, and your answers add up to the movie's score.
+          </p>
+        </div>
 
         <button id="about-intro-button" onClick={props.onShowAbout}>
-          More
+          More info
         </button>
       </div>
     </React.Fragment>
