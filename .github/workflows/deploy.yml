@@ -28,9 +28,6 @@ jobs:
 
       - uses: google-github-actions/setup-gcloud@v3
 
-      - name: Download the movie list
-        run: gcloud storage cp gs://isitcamp-data/movies-2026.csv server/data/movies.csv
-
       - name: Build and push the image
         run: |
           IMAGE="$REGION-docker.pkg.dev/$PROJECT_ID/isitcamp/web:$GITHUB_SHA"
@@ -43,4 +40,4 @@ jobs:
           service: isitcamp
           region: ${{ env.REGION }}
           image: ${{ env.REGION }}-docker.pkg.dev/${{ env.PROJECT_ID }}/isitcamp/web:${{ github.sha }}
-          flags: --memory=512Mi --cpu=1 --max-instances=2 --service-account=isitcamp-run@${{ env.PROJECT_ID }}.iam.gserviceaccount.com
+          flags: --memory=512Mi --cpu=1 --max-instances=2 --service-account=isitcamp-run@${{ env.PROJECT_ID }}.iam.gserviceaccount.com --set-secrets=DATABASE_URL=isitcamp-database-url:latest
