@@ -15,7 +15,7 @@ pool.on('error', (err) => {
 /*
  * getMovies queries the database for movies relevant to isitcamp.
  *
- * :param minVotes: minimum number of votes a movie should have, for it's rating, to filter obscure titles
+ * :param minVotes: minimum number of votes a movie should have, for its rating, to filter obscure titles
  * :return: Movie instance for each record
  */
 async function getMovies(minVotes) {
@@ -27,7 +27,7 @@ async function getMovies(minVotes) {
       );
 
       return result.rows.map((row) => {
-        new Movie(row.title, row.rating_votes, row.year)
+        return new Movie(row.title, row.rating_votes, row.year);
       });
     } catch (err) {
       if (attempt === QUERY_ATTEMPTS) {

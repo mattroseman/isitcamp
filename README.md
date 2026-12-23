@@ -11,6 +11,16 @@ docker compose up --build
 - Dev app: http://localhost:3000 (rebuilds on save; refresh the page to see changes)
 - API: http://localhost:5000
 
+### Initialize the database
+
+The API has an autocomplete endpoint, which initializes its data from a postgres database.
+An initial dataset of movies is in `server/data/movie.sql.gz`. Unzip and load into a postgres instance to use autocomplete.
+
+```bash
+docker compose up -d postgres
+gunzip -c server/data/movie.sql.gz | docker exec -i isitcamp_postgres psql -U user -d movies
+```
+
 ## To-do
 
 - [ ] Redo hosting
