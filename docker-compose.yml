@@ -7,9 +7,13 @@ services:
     image: isitcamp-api:local
     container_name: isitcamp_api
     command: bash -c "npm start"
+    depends_on:
+      postgres:
+        condition: service_healthy
     environment:
       - NODE_ENV=development
       - DEBUG=true
+      - DATABASE_URL=postgresql://user:pass@postgres:5432/movies
     ports:
       - 5000:5000
   isitcamp_dev_server:
@@ -27,6 +31,23 @@ services:
       - /usr/src/app/node_modules
     ports:
       - 3000:3000
+  postgres:
+    image: postgres:18
+    container_name: isitcamp_postgres
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: pass
+      POSTGRES_DB: movies
+    # 5433 on the host, so it can run next to movies_sync's database on 5432
+    ports:
+      - 5433:5432
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U user -d movies"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
   # isitcamp_reverse_proxy:
   #   build:
   #     context: ./nginx/
@@ -35,3 +56,6 @@ services:
   #   container_name: isitcamp_reverse_proxy
   #   ports:
   #     - 80:80
+
+volumes:
+  postgres_data:

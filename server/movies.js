@@ -1,8 +1,6 @@
-const fs = require('fs');
-const readline = require('readline');
-
 const LOGGER = require('./logger.js');
 
+const { getMovies } = require('./database.js');
 const Trie = require('./trie.js');
 
 // movies with fewer IMDb votes than this are considered obscure, and left out of autocomplete suggestions
@@ -14,40 +12,6 @@ const OBSCURE_VOTES_THRESHOLD = 100;
  */
 function normalizeTitle(title) {
   return title.toLowerCase().replace(/[^a-z0-9]/g, '');
-}
-
-class Movie {
-  constructor(title, numVotes=0, year=null) {
-    this.title = title;
-    this.numVotes = numVotes;
-    this.year = year;
-  }
-
-  /*
-   * compare takes another movie object, and determines if this movie should be ranked lower, the same, or higher than otherMovie.
-   * :return: -1 if this movie should be ranked before otherMovie, 0 if they should be ranked the same, and 1 if otherMovie should be ranked before.
-   */
-  compare(otherMovie) {
-    if (this.numVotes > otherMovie.numVotes) {
-      return -1;
-    }
-
-    if (this.numVotes < otherMovie.numVotes) {
-      return 1;
-    }
-
-    if (this.numVotes === otherMovie.numVotes) {
-      if (this.title.length < otherMovie.title.length) {
-        return -1;
-      }
-
-      if (this.title.length > otherMovie.title.length) {
-        return 1;
-      }
-    }
-
-    return 0;
-  }
 }
 
 class MovieTrie extends Trie {
@@ -66,47 +30,22 @@ class MovieTrie extends Trie {
   }
 
   /*
-   * generateMovieTrie returns a promise that resolves with a Trie object containing all movie titles
+   * generateMovieTrie loads every movie with enough votes from the database, and adds it to the trie
    */
-  generateMovieTrie() {
-    return new Promise((resolve) => {
-      // read in the list of movies and their associated data
-      const moviesFileInStream = fs.createReadStream('./server/data/movies.csv', 'utf8');
+  async generateMovieTrie() {
+    const movies = await getMovies(OBSCURE_VOTES_THRESHOLD);
 
-      const rl = readline.createInterface({
-        input: moviesFileInStream,
-        crlfDelay: Infinity
-      });
+    movies.forEach((movie) => {
+      this.addWord(normalizeTitle(movie.title), movie);
 
-      let moviesAdded = 0;
-
-      // for each movie read in, add it to the trie
-      rl.on('line', (line) => {
-        const data = line.split(',');
-        let movieTitle = data[0];
-        const movieYear = data[1] !== 'null' ? data[1] : null;
-        const movieNumVotes = isFinite(parseInt(data[2])) ? parseInt(data[2]) : 0;
-        if (movieNumVotes < OBSCURE_VOTES_THRESHOLD) {
-          return;
-        }
-        const movie = new Movie(movieTitle, movieNumVotes, movieYear);
-        this.addWord(normalizeTitle(movieTitle), movie);
-
-        // if the movie has the prefix 'the ', also add the title without it; checked before normalizing, which removes the space
-        // that tells 'The Matrix' apart from 'Theory of Everything'
-        if (movieTitle.substr(0, 4).toLowerCase() === 'the ' ) {
-          this.addWord(normalizeTitle(movieTitle.substr(4)), movie);
-        }
-
-        moviesAdded += 1;
-      });
-
-      rl.on('close', () => {
-        LOGGER.debug('movies added: ' + moviesAdded);
-
-        resolve();
-      });
+      // if the movie has the prefix 'the ', also add the title without it; checked before normalizing, which removes the space
+      // that tells 'The Matrix' apart from 'Theory of Everything'
+      if (movie.title.substr(0, 4).toLowerCase() === 'the ') {
+        this.addWord(normalizeTitle(movie.title.substr(4)), movie);
+      }
     });
+
+    LOGGER.debug(`movies added: ${movies.length}`);
   }
 
   /*
